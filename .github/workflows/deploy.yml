@@ -15,7 +15,7 @@ jobs:
       - uses: actions/checkout@v5
 
       - name: Validate files
-        run: |
+        run: 
           test -f index.html
           test -f style.css
           node --check script.js
@@ -26,7 +26,7 @@ jobs:
           aws-region: us-west-2
 
       - name: Upload to S3
-        run: |
+        run: 
           for f in index.html style.css script.js; do
             aws s3 cp "$f" s3://cicd-bucket-bhuvaneshwar/
           done
