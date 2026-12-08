@@ -1,0 +1,32 @@
+name: Deploy to S3
+
+on:
+  push:
+    branches: [main]
+
+permissions:
+  id-token: write
+  contents: read
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+
+      - name: Validate files
+        run: |
+          test -f index.html
+          test -f style.css
+          node --check script.js
+
+      - uses: aws-actions/configure-aws-credentials@v5
+        with:
+          role-to-assume: arn:aws:iam::609665073007:role/github-actions-s3-deploy
+          aws-region: us-west-2
+
+      - name: Upload to S3
+        run: |
+          for f in index.html style.css script.js; do
+            aws s3 cp "$f" s3://cicd-bucket-bhuvaneshwar/
+          done
